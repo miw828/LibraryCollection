@@ -8,7 +8,9 @@ const imgEl = document.getElementById("modal-img");
 const imgPlaceholder = document.getElementById("modal-img-placeholder");
 
 const SPINE_IMAGE = "Spine1.png";
+const NON_BUTTON_SPINE_IMAGES = ["spine6.png", "spine7.png"];
 
+// Clickable books use their own spine when specified, otherwise Spine1.png.
 document.querySelectorAll(".book-btn").forEach(function (book) {
   const spineSrc = book.dataset.spineImage || SPINE_IMAGE;
 
@@ -47,6 +49,12 @@ document.querySelectorAll(".book-btn").forEach(function (book) {
 
     modal.hidden = false;
   });
+});
+
+// Static, non-clickable books alternate between Spine6 and Spine7.
+document.querySelectorAll(".book:not(.book-btn)").forEach(function (book, index) {
+  const spineSrc = NON_BUTTON_SPINE_IMAGES[index % NON_BUTTON_SPINE_IMAGES.length];
+  book.style.backgroundImage = `url("${spineSrc}")`;
 });
 
 function hideModal() {
