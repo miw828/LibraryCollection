@@ -353,6 +353,7 @@ h1, h2, h3 {
     --green: #2f6b4f;
     --green-light: #4a9a73;
     --cream: #f5ecd5;
+    --u: min(1vw, 12px);   /* scale unit: full size on desktop, shrinks with the screen */
     background-color: var(--purple-dark);
     color: var(--cream);
 }
@@ -367,24 +368,53 @@ h1, h2, h3 {
 /* One big shelf, same wood look as the main bookshelf */
 .college-bookshelf {
     width: 100%;
-    max-width: 1800px;
+    max-width: calc(var(--u) * 56);
     margin: 0 auto;
-    background: url('wood.jpg') center / cover no-repeat;
+    
     background-origin: border-box;
-    border: 12px solid transparent;
+    border: 0;                      /* no gap around the shelves */
 }
 .college-shelf {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 24px;
-    min-height: 70vh;
-    padding: 20px;
+    gap: calc(var(--u) * 0.4);
+    padding: var(--u);
     border-bottom: 12px solid transparent;
-    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('wood.jpg') center / cover no-repeat;
-    background-clip: padding-box;
+    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), white center / cover no-repeat;
+    border: 1px solid white; 
 }
-.college-shelf .book { width: 70px; }
+.college-shelf:last-child { border-bottom: 0; }   /* bottom shelf sits right on the desk */
+.college-shelf .book {
+    width: calc(var(--u) * 3);
+    height: calc(var(--u) * 20);
+}
+
+/* Desk the bookshelf rests on */
+.college-desk {
+    width: 100%;
+    max-width: calc(var(--u) * 56);
+    margin: 0 auto;
+}
+.college-desk-top {
+    height: calc(var(--u) * 3);
+    border: 2px solid #29201c;
+    border-radius: 4px;
+    background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url('wood.jpg') center / cover no-repeat;
+    box-shadow: 0 8px 14px rgba(0,0,0,.6);
+}
+.college-desk-legs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+.college-desk-leg {
+    width: calc(var(--u) * 5);
+    height: calc(var(--u) * 7.5);
+    border: 2px solid #29201c;
+    border-top: none;
+    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('wood.jpg') center / cover no-repeat;
+}
 
 /* Modal in the theme */
 .college-page .modal {
