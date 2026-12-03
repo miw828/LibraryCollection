@@ -8,7 +8,7 @@ const imgEl = document.getElementById("modal-img");
 const imgPlaceholder = document.getElementById("modal-img-placeholder");
 
 const SPINE_IMAGE = "Spine1.png";
-const NON_BUTTON_SPINE_IMAGES = ["spine3.png", "spine4.png", "spine5.png", "spine6.png"];
+const NON_BUTTON_SPINE_IMAGES = ["spine3.png", "spine4.png", "spine5.png", "spine6.png", "spine7.png"];
 
 // Clickable books use their own spine when specified, otherwise Spine1.png.
 document.querySelectorAll(".book-btn").forEach(function (book) {
