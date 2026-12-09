@@ -479,33 +479,52 @@ h1, h2, h3 {
 .college-page .modal-close:hover { background: var(--green-light); color: #fff; }
 
 /* =========================================================
-   TABLET
+   TABLET + MOBILE: shelves become 1x1 and scrollable
 ========================================================= */
 @media screen and (max-width: 900px) {
     body { padding: 16px; }
-    .shelf { gap: 2px; }
-    .book { width: 18px; }
-    .shelf-row { min-height: 160px; }
+
+    .bookshelf {
+        min-height: 0;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    /* Each row stacks its shelves vertically */
+    .shelf-row,
+    .shelf-row:nth-child(2),
+    .shelf-row:nth-child(3) {
+        flex: none;
+        flex-direction: column;
+        min-height: 0;
+        gap: 10px;
+    }
+
+    /* Every shelf gets a fixed height and scrolls sideways */
+    .shelf,
+    .shelf:nth-child(2),
+    .shelf:nth-child(3) {
+        flex: none;
+        width: 100%;
+        height: 230px;
+        padding: 20px 10px 8px;
+        gap: 3px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .book { width: 22px; }
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
 @media screen and (max-width: 600px) {
     body { padding: 10px; }
 
     .top { padding: 20px 16px; }
 
-    /* Keep the 3-row layout; page scrolls sideways instead of restacking */
-    .bookshelf {
-        min-width: 700px;
-        padding: 10px;
-        gap: 10px;
-    }
-    .shelf-row {
-        min-height: 150px;
-        gap: 10px;
-    }
+    .shelf,
+    .shelf:nth-child(2),
+    .shelf:nth-child(3) { height: 200px; }
 
     .modal { padding: 32px 20px 24px; }
     .modal-top { flex-direction: column; text-align: center; gap: 14px; }
